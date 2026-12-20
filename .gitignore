@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Dataset images (MOT15, ~97 MB) and my own video frames
+**/img1/
+
+# Heavy outputs and model weights
+*.mp4
+*.pt
+
+# Windows / WSL metadata
+*Zone.Identifier
