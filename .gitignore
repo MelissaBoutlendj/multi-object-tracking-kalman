@@ -12,3 +12,4 @@ venv/
 
 # Windows / WSL metadata
 *Zone.Identifier
+*.zip

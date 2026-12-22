@@ -1,0 +1,2 @@
+,num_frames,mota,idf1,num_switches,num_false_positives,num_misses,mostly_tracked,mostly_lost,num_fragmentations
+TUD-Stadtmitte_yolo_conf50_age10_dist2000,179,0.8070934256055363,0.8046728971962617,7,22,194,7,0,9
