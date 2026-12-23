@@ -1,0 +1,2 @@
+,num_frames,mota,idf1,num_switches,num_false_positives,num_misses,mostly_tracked,mostly_lost,num_fragmentations
+PETS09-S2L1_det_conf20_age10,795,0.6481233243967828,0.38006230529595014,262,835,478,17,0,142

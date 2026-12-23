@@ -38,7 +38,15 @@ The experiments compare three detectors feeding the same tracker:
 | YOLOv8n, original settings | 77.5 % | 69.6 % | 77 | 578 | 353 |
 | YOLOv8n, confidence ≥ 50 %, max-age 10, distance 2000 | 79.6 % | 84.4 % | 20 | 466 | 426 |
 
-*Own videos (two people crossing, occlusion): to be added.*
+## Other videos (same settings: YOLOv8n, confidence ≥ 50 %, max-age 10, distance 2000)
+
+| Sequence | Frames, fps | People | MOTA | IDF1 | ID switches | Tracks created |
+| --- | --- | --- | --- | --- | --- | --- |
+| TUD-Stadtmitte (MOT15, labels available) | 179, 25 fps | 10 | 80.7 % | 80.5 % | 7 | 21 |
+| TUD-Crossing (MOT15 test, no labels) | 201, 25 fps | 13 | – | – | – | 21 |
+| My own street video (hand-held phone) | 460, 30 fps | 3–4 | – | – | – | 11 |
+
+On my own video, small and partly hidden people are often missed by YOLO, and a person who is not detected for more than `max-age` frames comes back with a new ID. `max-age` is counted in frames, so it should be adapted to the frame rate (10 frames = 1.4 s at 7 fps, but only 0.33 s at 30 fps).
 
 ## How to run
 
