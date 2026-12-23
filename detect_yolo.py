@@ -36,7 +36,7 @@ if a.video:
     os.makedirs(img_dir, exist_ok=True)
     cap = cv2.VideoCapture(a.video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
-    n = 0
+    n, w, h = 0, 0, 0
     while True:
         ok, frame = cap.read()
         if not ok:
@@ -45,11 +45,12 @@ if a.video:
             frame = cv2.resize(frame, None, fx=a.width / frame.shape[1], fy=a.width / frame.shape[1],
                                interpolation=cv2.INTER_AREA)
         n += 1
+        h, w = frame.shape[:2]          # keep the size: the last read returns None
         cv2.imwrite(os.path.join(img_dir, f"{n:06d}.jpg"), frame)
     print(f"{n} frames written to {img_dir} ({fps:.1f} fps)")
     with open(os.path.join(a.seq, "seqinfo.ini"), "w") as f:
         f.write(f"[Sequence]\nname={os.path.basename(a.seq)}\nimDir=img1\nframeRate={fps:.0f}\n"
-                f"seqLength={n}\nimWidth={frame.shape[1] if n else 0}\nimHeight={frame.shape[0] if n else 0}\n"
+                f"seqLength={n}\nimWidth={w}\nimHeight={h}\n"
                 f"imExt=.jpg\n")
 
 # ---------------------------------------------------------------- detection
